@@ -1,27 +1,28 @@
 # TGM downloads
 
-Download TGM for Android and Windows from the [latest release](https://github.com/AlwinsonTGM/TGM/releases/latest). This public repository hosts app downloads and optional model and theme files; the application source repositories are private.
+Download TGM for Android and Windows from the [latest release](https://github.com/AlwinsonTGM/TGM/releases/latest). This public repository hosts app downloads and optional theme files; the application source repositories are private.
 
 ## Android
 
-Download the APK from the latest release and open it on your Android device. You may need to allow your browser or file manager to install apps. The APK is debug-signed; an existing installation can be updated in place only if it uses the same signing key.
+Download **`TGM-Android-1.2.0.apk`** from the latest release and open it on your Android device (or let the built-in updater in **Settings → Help & About** install it). You may need to allow your browser or file manager to install apps. The APK is debug-signed; an existing installation can be updated in place only if it uses the same signing key.
+
+### What's in Android 1.2.0
+
+- **In-Place COR Photo Scanner:** Scan Certificate of Registration (COR) photos directly inside **Academic → Subjects** with automatic image downscaling/EXIF prep, real KLD COR schedule table parsing, duplicate merging, and live Calendar sync (no Chat redirect).
+- **Real-Life Balance Check:** Enter your actual cash, bank, or e-wallet balance inside **Budget → Wallet** (or the Speed Dial FAB / Account row) to calculate and log the exact missed expense or income with a clear, non-vague summary.
+- **Unified Settings (`Data & Sync`):** Combines Cloud Sync, Live storage info, Local index rebuild, Query cache clear, and Backup & Restore into one **Data & Sync** screen.
+- **Leaner Default Workspaces:** Slimmed the default tablet left rail to the Core 7 (`Chat`, `Tasks`, `Calendar`, `Focus`, `Habits`, `Budget`, `Notes`) while keeping all 13 workspaces selectable in **Settings → Tablet tabs** and **More**. Streamlined Academic Suite to `Subjects`, `Scores`, and `Docs`, and removed unused Budget tools (`Food Pantry`, `Shopping List`, `Mascot Profile`, `Philippine Tax Calculator`).
+- **Lighter Runtime:** Removed `onnxruntime-android`, Laya ONNX classifier, and dead System One vision stubs while keeping optional **LiteRT-LM** offline chat and **EmbeddingGemma 2** local search.
 
 ## Windows
 
-Download the Windows `.exe` installer from the same release and run it. Windows updates currently require downloading and running a newer installer.
+Download **`TGM-1.1.8.exe`** from [`v1.1.8`](https://github.com/AlwinsonTGM/TGM/releases/tag/v1.1.8) and run it. Windows updates currently require downloading and running a newer installer.
 
-## System One models
+## On-device AI (Android)
 
-| File | Bytes | Purpose |
-| --- | ---: | --- |
-| `laya-model.onnx` | 3,128,708 | Laya graph (System One Text) |
-| `laya-model.onnx.data` | 606,338,048 | Laya external initializer |
-| `d1-omni-600M-Q8_0.gguf` | 407,207,584 | d1-omni vision weights (runtime pending) |
-| `mmproj-d1-omni-600M-Q8_0.gguf` | 262,791,232 | d1-omni vision projector (runtime pending) |
+TGM Android does **not** bundle multi-gigabyte model weights inside the APK. Under **Settings → AI & Connections → On-device model library**, you can optionally import or manage:
 
-Open **Settings → AI & Connections → On-device model library** and tap **Download**. Laya verifies
-both SHA-256 hashes, activates itself and binds to routing. d1-omni is stored and verified but
-remains **Downloaded** because this build has no GGUF vision runtime.
+- **LiteRT-LM Offline Chat Models** (e.g., Gemma 4 E2B `.litertlm`, with MediaTek MT6991 NPU dispatch support on compatible devices)
+- **EmbeddingGemma 2** models for offline text and vision note search
 
-Licenses: Laya is Apache-2.0; d1-omni uses the LFM Open License. Model cards:
-`inferenceprince/laya-onnx-int8` and `LiquidAI/d1-omni-600M-GGUF` on Hugging Face.
+Weights stay strictly in app-private external storage outside backups and Cloud Sync.
