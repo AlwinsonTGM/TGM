@@ -4,7 +4,11 @@ Download TGM for Android and Windows from the [latest release](https://github.co
 
 ## Android
 
-Download **`TGM-Android-1.2.0.apk`** from the latest release and open it on your Android device (or let the built-in updater in **Settings → Help & About** install it). You may need to allow your browser or file manager to install apps. The APK is debug-signed; an existing installation can be updated in place only if it uses the same signing key.
+Download **`TGM-Android-1.2.1.apk`** from the latest release and open it on your Android device (or let the built-in updater in **Settings → Help & About** install it). You may need to allow your browser or file manager to install apps. The APK is debug-signed; an existing installation can be updated in place only if it uses the same signing key.
+
+### What's in Android 1.2.1 (Hotfix)
+
+- **Minecraft Character Launcher Icon Restored:** Restored the character artwork adaptive icon (`tgm_launcher_photo.jpg` with `#A7C8D9` background) on `@mipmap/ic_launcher` / `@mipmap/ic_launcher_round` and unified all launcher aliases so home-screen shortcuts show the character icon again instead of the older red `TGM` icon from `1.2.0`.
 
 ### What's in Android 1.2.0
 
